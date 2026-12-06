@@ -98,6 +98,13 @@ class PasswordResetEmailVerifyAPIView(generics.RetrieveAPIView):
 
         return user
 
+    def retrieve(self, request, *args, **kwargs):
+        self.get_object()
+        return Response(
+            {"message": "If the account exists, a password reset email has been sent"},
+            status=status.HTTP_200_OK,
+        )
+
 
 class PasswordChangeAPIView(generics.CreateAPIView):
     """
